@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.example.custodescommand.ui.theme.CustodesTheme
 import com.example.custodescommand.ui.CustodesApp
+import com.example.custodescommand.ui.design.CustodesCommandTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -14,7 +15,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            CustodesTheme {
+            CustodesCommandTheme {
                 CustodesApp()
             }
         }

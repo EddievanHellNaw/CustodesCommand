@@ -55,4 +55,9 @@ interface RosterEnhancementDao {
           AND enhancementId = :enhancementId
     """)
     suspend fun delete(rosterId: String, detachmentId: String, enhancementId: String): Int
+
+    @Query("SELECT rosterUnitInstanceId FROM roster_enhancements WHERE rosterId = :rosterId")
+    suspend fun enhancedTargets(rosterId: String): List<String>
+
 }
+

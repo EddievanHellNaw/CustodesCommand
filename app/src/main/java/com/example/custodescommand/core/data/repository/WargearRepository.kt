@@ -123,7 +123,30 @@ class WargearRepository(private val db: CustodesDatabase) {
         return roster.units.singleOrNull { it.instanceId == instanceId }
             ?: throw IllegalArgumentException("Squad is not part of this roster.")
     }
+
+    /** Swap the entire primary weapon loadout atomically instead of independent checkboxes. */
+    suspend fun setCaptainLoadout(rosterId: String, instanceId: String, optionId: String) {
+        db.withTransaction {
+            val squad = requireRosterUnit(rosterId, instanceId)
+            require(squad.unitId == "shield-captain") { "Not a Shield-Captain squad." }
+            val definition = requireNotNull(dao.findOption(squad.unitId, optionId)) {
+                "Unknown Captain loadout: $optionId"
+            }
+            require(definition.exclusivityGroup == "captain-primary") {
+                "Not a complete Shield-Captain primary loadout."
+            }
+            dao.clearExclusiveGroup(instanceId, squad.unitId, "captain-primary")
+            dao.insertSelection(
+                RosterWargearSelectionEntity(
+                    rosterUnitInstanceId = instanceId, unitId = squad.unitId,
+                    optionId = optionId, modelIndex = 1
+                )
+            )
+        }
+    }
+
 }
+
 
 private fun WargearDefinitionEntity.toDomain() = WargearOption(
     unitId, optionId, name, pointsPerSelection, maxPerUnit, exclusivityGroup,

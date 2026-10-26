@@ -14,7 +14,8 @@ object GameModeAssembler {
         detachmentDetails: List<DetachmentDetail>,
         enhancements: List<AssignedEnhancement>,
         wargear: List<WargearSelection>,
-        detailedUnits: Map<String, DetailedUnit>
+        detailedUnits: Map<String, DetailedUnit>,
+        warlord: RosterWarlord? = null
     ): GameModeSnapshot {
         val summariesById = knownUnits.associateBy { it.id }
         val basePriceByInstance = pointSummary?.lines?.associateBy { it.rosterUnitId }.orEmpty()
@@ -43,11 +44,15 @@ object GameModeAssembler {
                 name = summariesById[selection.unitId]?.name ?: detailed?.name ?: selection.unitId,
                 basePoints = basePriceByInstance[selection.instanceId]?.points,
                 wargearPoints = equipment.sumOf { it.points },
+                selectedWargear = equipment.sortedWith(compareBy({ it.modelIndex }, { it.name })),
                 enhancements = enhancementsByInstance[selection.instanceId].orEmpty(),
                 configuredWeapons = configured,
                 sourcePage = detailed?.sourcePage ?: summariesById[selection.unitId]?.source?.page,
                 profileStatus = detailed?.profileStatus,
-                playStatus = detailed?.playStatus
+                playStatus = detailed?.playStatus,
+                detailedUnit = detailed,
+                isWarlord = selection.instanceId == warlord?.rosterUnitInstanceId,
+                warlordModelIndex = if (selection.instanceId == warlord?.rosterUnitInstanceId) warlord.modelIndex else null
             )
         }
         val namesByInstance = rosterUnits.associate { it.rosterUnit.instanceId to it.name }
@@ -74,6 +79,7 @@ object GameModeAssembler {
             }.sortedWith(compareBy({ it.detachmentName }, { it.rule.name })),
             dpUsed = if (detachmentDetails.size == selectedDetachmentIds.size)
                 detachmentDetails.sumOf { it.summary.dpCost } else null,
+            warlord = warlord,
             warnings = (problems +
                 "Rules/legality not fully verified: consult original pages for complete stratagem effects, DP restrictions, enhancements and untranscribed wargear.").distinct()
         )

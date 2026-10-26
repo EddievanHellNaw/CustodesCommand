@@ -9,109 +9,95 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 import com.example.custodescommand.core.data.SampleCustodesCatalog
+import com.example.custodescommand.ui.design.CustodesPalette
+import com.example.custodescommand.ui.design.CustodesSectionTitle
+import com.example.custodescommand.ui.design.CustodesReferenceRow
 
 
 @Composable
 fun DatasheetListScreen(
     state: DatasheetsUiState,
-    onOpenUnit: (String) -> Unit
+    onOpenUnit: (String) -> Unit,
 ) {
-    var query by rememberSaveable {
-        mutableStateOf("")
-    }
+    var query by rememberSaveable { mutableStateOf("") }
 
+    val searchText = query.trim()
     val filteredUnits = state.units.filter { unit ->
-        unit.name.contains(query, ignoreCase = true) ||
-                unit.category.contains(query, ignoreCase = true)
+        searchText.isEmpty() ||
+                unit.name.contains(searchText, ignoreCase = true) ||
+                unit.category.contains(searchText, ignoreCase = true)
     }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(
-            text = "Unit Datasheets",
-            style = MaterialTheme.typography.headlineMedium
+        CustodesSectionTitle(
+            title = "Custodes Datasheets",
+            subtitle = "The Emperor's chosen warriors",
         )
-
-        Spacer(Modifier.height(12.dp))
 
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
             label = { Text("Search units") },
+            placeholder = { Text("Name or unit category") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
-
-        Spacer(Modifier.height(16.dp))
 
         when {
             state.isLoading -> {
-                CircularProgressIndicator()
+                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
             }
-
             state.errorMessage != null -> {
                 Text(
                     text = state.errorMessage,
-                    color = MaterialTheme.colorScheme.error
+                    color = MaterialTheme.colorScheme.error,
                 )
             }
-
             state.units.isEmpty() -> {
                 Text("No datasheets have been imported.")
             }
-
             filteredUnits.isEmpty() -> {
                 Text("No units match your search.")
             }
-
             else -> {
+                Text(
+                    text = "${filteredUnits.size} unit${if (filteredUnits.size == 1) "" else "s"}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = CustodesPalette.SubtleText,
+                )
                 LazyColumn(
-                    verticalArrangement =
-                        Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(bottom = 20.dp),
                 ) {
                     items(
                         items = filteredUnits,
-                        key = { it.id }
+                        key = { it.id },
+                        contentType = { "datasheet" },
                     ) { unit ->
-                        Card(
-                            onClick = {
-                                onOpenUnit(unit.id)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp)
-                            ) {
-                                Text(
-                                    text = unit.name,
-                                    style = MaterialTheme
-                                        .typography.titleMedium
-                                )
-
-                                Spacer(Modifier.height(4.dp))
-
-                                Text(
-                                    text = unit.category,
-                                    style = MaterialTheme
-                                        .typography.bodySmall,
-                                    color = MaterialTheme
-                                        .colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
+                        CustodesReferenceRow(
+                            title = unit.name,
+                            subtitle = unit.category,
+                            unitId = unit.id,
+                            onClick = { onOpenUnit(unit.id) },
+                        )
                     }
                 }
             }
         }
     }
 }
+
 
 
 @Composable

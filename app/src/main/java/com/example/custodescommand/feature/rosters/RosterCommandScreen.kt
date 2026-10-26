@@ -23,9 +23,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.custodescommand.core.domain.model.UnitSummary
+import com.example.custodescommand.core.domain.model.*
+import com.example.custodescommand.feature.attachments.AttachmentsUiState
 import com.example.custodescommand.feature.media.MiniatureThumbnail
 import com.example.custodescommand.feature.media.UnitPhotosUiState
 import java.io.File
+import com.example.custodescommand.ui.design.CustodesArmyHero
+import com.example.custodescommand.ui.design.CustodesCompactRosterCardV27
+import com.example.custodescommand.ui.design.CustodesRosterUnitCard
+import com.example.custodescommand.ui.design.CustodesScrollTabs
+import com.example.custodescommand.ui.design.CustodesGoldButton
+import com.example.custodescommand.ui.design.CustodesRosterTabsV27
+import com.example.custodescommand.ui.design.CustodesSectionTitle
 
 private val CustodesGold = Color(0xFFD6B65F)
 private val CustodesRed = Color(0xFFF28C8C)
@@ -53,7 +62,13 @@ fun RosterCommandScreen(
     onStartGame: () -> Unit,
     onDeleteRoster: () -> Unit,
     onPhotoSelected: (String, Uri) -> Unit,
-    onRemovePhoto: (String) -> Unit
+    onRemovePhoto: (String) -> Unit,
+    warlordState: WarlordUiState,
+    onAssignWarlord: (String, Int) -> Unit,
+    onDismissWarlordError: () -> Unit,
+    onManageAttachments: () -> Unit,
+    attachmentState: AttachmentsUiState? = null,
+    shieldHostId: String? = null
 ) {
     var showAddDialog by rememberSaveable(rosterId) { mutableStateOf(false) }
     var showDeleteDialog by rememberSaveable(rosterId) { mutableStateOf(false) }
@@ -108,51 +123,6 @@ fun RosterCommandScreen(
         Modifier.fillMaxSize().padding(horizontal = 14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = roster.name,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.headlineSmall.copy(
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold
-                    ),
-                    color = CustodesGold
-                )
-                Text("ADEPTUS CUSTODES", style = MaterialTheme.typography.labelSmall)
-            }
-            TextButton(onClick = onStartGame) { Text("Play") }
-            TextButton(onClick = { showDeleteDialog = true }) {
-                Text("Delete", color = CustodesRed)
-            }
-        }
-
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            listOf("Overview", "Units", "Detachments", "Enhancements", "Rules")
-                .forEach { tab ->
-                    FilterChip(
-                        selected = activeTab == tab,
-                        onClick = {
-                            when (tab) {
-                                "Detachments" -> onManageDetachments()
-                                "Enhancements" -> onManageEnhancements()
-                                "Rules" -> onOpenRules()
-                                else -> activeTab = tab
-                            }
-                        },
-                        label = { Text(tab) }
-                    )
-                }
-        }
-
         if (state.actionError != null || state.pricingError != null || photoState.errorMessage != null) {
             Text(
                 state.actionError ?: state.pricingError ?: photoState.errorMessage.orEmpty(),
@@ -161,13 +131,71 @@ fun RosterCommandScreen(
             )
         }
 
+        val attachmentLabels = remember(roster.units, state.availableUnits, attachmentState?.attachments) {
+            buildRosterAttachmentLabelsV27(
+                roster = roster,
+                unitNames = definitions.mapValues { it.value.name },
+                attachments = attachmentState?.attachments.orEmpty()
+            )
+        }
+
         LazyColumn(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 12.dp)
         ) {
+            item(key = "points-hero") {
+
+                    CustodesArmyHero(
+                        rosterName = roster.name,
+                        totalPoints = state.armyTotalPoints,
+                        pointsLimit = roster.pointsLimit,
+                        basePoints = state.points?.totalPoints,
+                        enhancementPoints = state.enhancementPoints,
+                        wargearPoints = state.wargearPoints,
+                        shieldHostId = shieldHostId,
+                    )
+            }
+            item(key = "roster-tabs") {
+                CustodesRosterTabsV27(
+                    selected = activeTab,
+                    onSelect = { tab ->
+                        when (tab) {
+                            "Detachments" -> onManageDetachments()
+                            "Enhancements" -> onManageEnhancements()
+                            "Rules" -> onOpenRules()
+                            else -> activeTab = tab
+                        }
+                    }
+                )
+            }
+
             if (activeTab == "Overview") {
-                item { RosterPointsPanel(state) }
+                item {
+                    WarlordControls(
+                        state = warlordState,
+                        onAssign = onAssignWarlord,
+                        onDismissError = onDismissWarlordError
+                    )
+                    OutlinedButton(onClick = onManageAttachments, modifier = Modifier.fillMaxWidth()) {
+                        Text("Manage Leaders & Supports")
+                    }
+                }
+                item {
+                    val preflight = RosterPreflight.check(
+                        roster = roster,
+                        pointsTotal = state.armyTotalPoints,
+                        warlord = warlordState.selected,
+                        selectedDpCosts = warlordState.selectedDpCosts,
+                        detachmentCount = warlordState.detachmentCount,
+                        warlordEligible = warlordState.candidates.firstOrNull {
+                            it.instanceId == warlordState.selected?.rosterUnitInstanceId
+                        }?.eligible,
+                        enhancementCount = state.assignedEnhancementCount,
+                        unitQuotas = warlordState.candidates.map { UnitQuotaInfo(it.unitId, it.keywords) }
+                    )
+                    CompactArmyCheck(preflight)
+                }
             }
 
             item {
@@ -194,89 +222,39 @@ fun RosterCommandScreen(
 
             items(roster.units, key = { it.instanceId }) { rosterUnit ->
                 val instanceId = rosterUnit.instanceId
-                val photo = photoFor(instanceId)
-                val busy = instanceId in photoState.busyUnitIds
-                Card(
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            MiniatureThumbnail(
-                                photo = photo,
-                                photoRevision = photoRevision,
-                                modifier = Modifier.size(86.dp)
-                            )
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    definitions[rosterUnit.unitId]?.name ?: rosterUnit.unitId,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text("${rosterUnit.modelCount} models", style = MaterialTheme.typography.bodySmall)
-                                Text(
-                                    baseCosts[instanceId]?.points?.let { "$it base pts" }
-                                        ?: "Points unavailable",
-                                    color = CustodesGold,
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(onClick = { onEquipUnit(instanceId) }, modifier = Modifier.weight(1f)) {
-                                Text("Equip", maxLines = 1)
-                            }
-                            TextButton(onClick = { onOpenUnit(rosterUnit.unitId) }, modifier = Modifier.weight(1f)) {
-                                Text("Details", maxLines = 1)
-                            }
-                            TextButton(onClick = { removeInstanceId = instanceId }, modifier = Modifier.weight(1f)) {
-                                Text("Remove", maxLines = 1, color = CustodesRed)
-                            }
-                        }
-                        HorizontalDivider()
-                        androidx.compose.foundation.layout.FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            TextButton(
-                                onClick = {
-                                    photoTargetId = instanceId
-                                    photoPicker.launch(
-                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                    )
-                                },
-                                enabled = !busy
-                            ) {
-                                Text(if (photo == null) "Add mini photo" else "Change photo")
-                            }
-                            TextButton(
-                                onClick = {
-                                    photoTargetId = instanceId
-                                    documentPicker.launch(arrayOf("image/*"))
-                                },
-                                enabled = !busy
-                            ) { Text("Browse files") }
-                            if (photo != null) {
-                                TextButton(onClick = { onRemovePhoto(instanceId) }, enabled = !busy) {
-                                    Text("Clear photo")
-                                }
-                            }
-                        }
-                    }
-                }
+                CustodesCompactRosterCardV27(
+                    unitId = rosterUnit.unitId,
+                    unitName = definitions[rosterUnit.unitId]?.name ?: rosterUnit.unitId,
+                    modelCount = rosterUnit.modelCount,
+                    points = baseCosts[instanceId]?.points,
+                    photo = photoFor(instanceId),
+                    photoRevision = photoRevision,
+                    attachedLabel = attachmentLabels[instanceId],
+                    photoBusy = instanceId in photoState.busyUnitIds,
+                    onEquip = { onEquipUnit(instanceId) },
+                    onDetails = { onOpenUnit(rosterUnit.unitId) },
+                    onRemove = { removeInstanceId = instanceId },
+                    onPickPhoto = {
+                        photoTargetId = instanceId
+                        photoPicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    onBrowsePhoto = {
+                        photoTargetId = instanceId
+                        documentPicker.launch(arrayOf("image/*"))
+                    },
+                    onClearPhoto = { onRemovePhoto(instanceId) }
+                )
             }
         }
 
-        Button(
+        CustodesGoldButton(
+            text = "+ Add Unit",
             onClick = { showAddDialog = true },
-            enabled = !state.isSaving && !isDeleting,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-        ) {
-            Text("+ Add Unit")
-        }
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !state.isSaving && !isDeleting
+        )
     }
 
     if (showAddDialog) {
@@ -327,48 +305,6 @@ fun RosterCommandScreen(
                 }
             }
         )
-    }
-}
-
-@Composable
-private fun RosterPointsPanel(state: RosterEditorUiState) {
-    val roster = state.roster ?: return
-    val points = state.armyTotalPoints
-    val remaining = state.armyRemainingPoints
-    Card(
-        border = BorderStroke(1.dp, CustodesGold),
-        shape = RoundedCornerShape(18.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("ARMY POINTS", style = MaterialTheme.typography.titleSmall, color = CustodesGold)
-            Text(
-                text = points?.let { "$it / ${roster.pointsLimit} pts" }
-                    ?: "Points unavailable",
-                style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FontFamily.Serif)
-            )
-            if (points != null) {
-                LinearProgressIndicator(
-                    progress = { (points.toFloat() / roster.pointsLimit.coerceAtLeast(1)).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth(),
-                    color = CustodesGold
-                )
-            }
-            HorizontalDivider()
-            SummaryRow("Base units", state.points?.totalPoints?.let { "$it pts" } ?: "Unknown")
-            SummaryRow("Enhancements", "+${state.enhancementPoints} pts")
-            SummaryRow("Wargear", "+${state.wargearPoints} pts")
-            SummaryRow("Remaining", remaining?.let { "$it pts" } ?: "Unknown")
-        }
-    }
-}
-
-@Composable
-private fun SummaryRow(name: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(name, style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.bodyMedium)
     }
 }
 

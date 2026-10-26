@@ -19,6 +19,7 @@ private data class LoadedRoster(
     val availableUnits: List<UnitSummary>,
     val points: PointSummary?,
     val enhancementsPoints: Int,
+    val assignedEnhancements: List<AssignedEnhancement>,
     val assignedCount: Int,
     val wargearPoints: Int,
     val configuredWargearCount: Int,
@@ -58,6 +59,7 @@ class RosterEditorViewModel(
                         points = calculation?.getOrNull(),
                         enhancementsPoints = assigned.sumOf { it.points },
                         assignedCount = assigned.size,
+                        assignedEnhancements = assigned,
                         wargearPoints = WargearRules.totalPoints(wargear),
                         configuredWargearCount = wargear.size,
                         pricingError = calculation?.exceptionOrNull()?.message
@@ -71,6 +73,7 @@ class RosterEditorViewModel(
                             points = loaded.points,
                             enhancementPoints = loaded.enhancementsPoints,
                             assignedEnhancementCount = loaded.assignedCount,
+                            assignedEnhancements = loaded.assignedEnhancements,
                             wargearPoints = loaded.wargearPoints,
                             configuredWargearCount = loaded.configuredWargearCount,
                             pricingError = loaded.pricingError,

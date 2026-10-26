@@ -1,0 +1,51 @@
+{
+  "packId": "custodes-shield-captain-complete-loadouts-2026-10-21-v1",
+  "source": "11th-edition Adeptus Custodes Shield-Captain datasheet; user-supplied MFM v1.6",
+  "note": "Exactly one complete loadout must be selected. The default shield is priced at +25, even though it is default equipment. Old shield selection retains optionId for saved roster compatibility.",
+  "options": [
+    {
+      "unitId": "shield-captain",
+      "optionId": "praesidium-shield",
+      "name": "Pyrithite Spear + Praesidium Shield (default)",
+      "pointsPerSelection": 25,
+      "maxPerUnit": 1,
+      "exclusivityGroup": "captain-primary",
+      "sourceStatus": "SOURCE_CROSSCHECKED",
+      "sourcePage": 16,
+      "description": "Default: Pyrithite Spear (ranged and melee) with Praesidium Shield. +25 points for the shield."
+    },
+    {
+      "unitId": "shield-captain",
+      "optionId": "captain-paragon-shield",
+      "name": "Eternity-pattern Paragon Blade + Praesidium Shield",
+      "pointsPerSelection": 25,
+      "maxPerUnit": 1,
+      "exclusivityGroup": "captain-primary",
+      "sourceStatus": "SOURCE_CROSSCHECKED",
+      "sourcePage": 16,
+      "description": "Replaces the Pyrithite Spear with the Paragon Blade, retains Praesidium Shield. +25 points for the shield."
+    },
+    {
+      "unitId": "shield-captain",
+      "optionId": "captain-castellan-axe",
+      "name": "Castellan Axe (no shield)",
+      "pointsPerSelection": 0,
+      "maxPerUnit": 1,
+      "exclusivityGroup": "captain-primary",
+      "sourceStatus": "SOURCE_CROSSCHECKED",
+      "sourcePage": 16,
+      "description": "Replaces both the Pyrithite Spear and Praesidium Shield."
+    },
+    {
+      "unitId": "shield-captain",
+      "optionId": "captain-guardian-spear",
+      "name": "Guardian Spear (no shield)",
+      "pointsPerSelection": 0,
+      "maxPerUnit": 1,
+      "exclusivityGroup": "captain-primary",
+      "sourceStatus": "SOURCE_CROSSCHECKED",
+      "sourcePage": 16,
+      "description": "Replaces both the Pyrithite Spear and Praesidium Shield."
+    }
+  ]
+}

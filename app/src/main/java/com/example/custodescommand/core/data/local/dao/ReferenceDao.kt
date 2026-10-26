@@ -71,6 +71,8 @@ interface ReferenceDao {
 
     @Query("DELETE FROM unit_weapons WHERE unitId = :unitId")
     suspend fun deleteVerifiedWeapons(unitId: String)
+    @androidx.room.Query("UPDATE unit_profiles SET keywordsJson = :keywordsJson WHERE unitId = :unitId")
+    suspend fun updateUnitProfileKeywords(unitId: String, keywordsJson: String): Int
 
 
 }

@@ -43,6 +43,12 @@ class DetachmentRepository(private val db: CustodesDatabase) {
         )
     }
 
+    fun observeAllSelectedIdsByRoster(): Flow<Map<String, Set<String>>> =
+        dao.observeAllRosterSelections().map { links ->
+            links.groupBy { it.rosterId }
+                .mapValues { (_, entries) -> entries.map { it.detachmentId }.toSet() }
+        }
+
     fun observeSelectedIds(rosterId: String): Flow<Set<String>> =
         dao.observeRosterSelections(rosterId).map { rows -> rows.map { it.detachmentId }.toSet() }
 

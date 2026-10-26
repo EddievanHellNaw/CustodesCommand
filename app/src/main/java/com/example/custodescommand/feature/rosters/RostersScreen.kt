@@ -12,6 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
+import com.example.custodescommand.ui.design.CustodesSectionTitle
+import com.example.custodescommand.ui.design.CustodesReferenceRow
+import com.example.custodescommand.ui.design.CustodesGoldButton
+
+
 
 @Composable
 fun RostersScreen(
@@ -19,7 +24,8 @@ fun RostersScreen(
     onCreateRoster: (String, Int) -> Unit,
     onDismissError: () -> Unit,
     onOpenRoster: (String) -> Unit,
-    onPlayRoster: (String) -> Unit
+    onPlayRoster: (String) -> Unit,
+    shieldHostByRoster: Map<String, String> = emptyMap()
 ) {
     var showCreateDialog by rememberSaveable {
         mutableStateOf(false)
@@ -31,19 +37,23 @@ fun RostersScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = "My Rosters",
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
+
+        CustodesSectionTitle(
+            title = "My Rosters",
+            subtitle = "The Emperor's armies at your command"
         )
 
-        Button(
-            onClick = { showCreateDialog = true },
-            enabled = !state.isSaving,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Create New Roster")
-        }
+
+
+        CustodesGoldButton(
+            text = "+ Create New Roster",
+            onClick = {
+                showCreateDialog = true
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !state.isSaving
+        )
+
 
         if (state.errorMessage != null) {
             Text(
@@ -77,40 +87,15 @@ fun RostersScreen(
                         items = state.rosters,
                         key = { it.id }
                     ) { roster ->
-                        Card(
+                        CustodesReferenceRow(
+                            title = roster.name,
+                            subtitle = "${roster.pointsLimit} points · Adeptus Custodes",
+                            emblemId = shieldHostByRoster[roster.id],
+                            showRosterBackground = true,
                             onClick = {
                                 onOpenRoster(roster.id)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(18.dp),
-                                verticalArrangement =
-                                    Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = roster.name,
-                                    style = MaterialTheme
-                                        .typography.titleLarge
-                                )
-
-                                Text(
-                                    text = "Points limit: ${roster.pointsLimit}",
-                                    style = MaterialTheme
-                                        .typography.bodyMedium
-                                )
-
-                                TextButton(onClick = { onPlayRoster(roster.id) }) {
-                                    Text("Play / Game Mode")
-                                }
-
-                                Text(
-                                    text = "Tap to manage this army",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
                             }
-                        }
+                        )
                     }
                 }
             }

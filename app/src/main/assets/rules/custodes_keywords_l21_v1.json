@@ -1,0 +1,382 @@
+{
+  "sourceDate": "2026-10-21",
+  "edition": 11,
+  "unitKeywords": [
+    {
+      "unitId": "allarus",
+      "name": "Allarus Custodians",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "IMPERIUM",
+        "INFANTRY",
+        "TERMINATOR"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Allarus-Custodians",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "aquilon-gauntlets",
+      "name": "Aquilon Terminators with Solarite Power Gauntlets",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "IMPERIUM",
+        "INFANTRY",
+        "TERMINATOR"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Aquilon-Terminators-with-Solarite-Power-Gauntlets",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "aquilon-talons",
+      "name": "Aquilon Terminators with Solarite Power Talons",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "IMPERIUM",
+        "INFANTRY",
+        "TERMINATOR"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Aquilon-Terminators-with-Solarite-Power-Talons",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "ares-gunship",
+      "name": "Ares Gunship",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "AIRCRAFT",
+        "FLY",
+        "IMPERIUM",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://www.wahapedia.ru/wh40k11ed/factions/adeptus-custodes/",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "blade-champion",
+      "name": "Blade Champion",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Blade-Champion",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "caladius-annihilator",
+      "name": "Caladius Annihilator Grav-Tank",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CALADIUS",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Caladius-Annihilator-Grav-Tank",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "caladius",
+      "name": "Caladius Grav-Tank",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CALADIUS",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Caladius-Grav-Tank",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "achillus",
+      "name": "Contemptor-Achillus Dreadnought",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Contemptor-Achillus-Dreadnought",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "galatus",
+      "name": "Contemptor-Galatus Dreadnought",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Contemptor-Galatus-Dreadnought",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "coronus",
+      "name": "Coronus Grav-Carrier",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Coronus-Grav-Carrier",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "guard",
+      "name": "Custodian Guard Sodality",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "BATTLELINE",
+        "IMPERIUM",
+        "INFANTRY",
+        "TRUSTED SENTINEL"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Custodian-Guard-Sodality",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "wardens",
+      "name": "Custodian Wardens",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "IMPERIUM",
+        "INFANTRY",
+        "TRUSTED SENTINEL"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Custodian-Wardens",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "gyrfalcon",
+      "name": "Gyrfalcon Jetbike Sodality",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "FLY",
+        "IMPERIUM",
+        "MOUNTED"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Gyrfalcon-Jetbike-Sodality",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "orion-dropship",
+      "name": "Orion Assault Dropship",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "FLY",
+        "IMPERIUM",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://www.wahapedia.ru/wh40k11ed/factions/adeptus-custodes/",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "pallas",
+      "name": "Pallas Grav-Attack",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Pallas-Grav-Attack",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "sentinel",
+      "name": "Sentinel Guard Sodality",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "BATTLELINE",
+        "IMPERIUM",
+        "INFANTRY",
+        "TRUSTED SENTINEL"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Sentinel-Guard-Sodality",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "shield-captain",
+      "name": "Shield-Captain",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY",
+        "SHIELD-CAPTAIN"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Shield-Captain",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "shield-captain-allarus",
+      "name": "Shield-Captain in Allarus Terminator Armour",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY",
+        "SHIELD-CAPTAIN",
+        "TERMINATOR"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Shield-Captain-in-Allarus-Terminator-Armour",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "shield-captain-jetbike",
+      "name": "Shield-Captain on Dawneagle Jetbike",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CHARACTER",
+        "FLY",
+        "IMPERIUM",
+        "MOUNTED",
+        "SHIELD-CAPTAIN"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Shield-Captain-on-Dawneagle-Jetbike",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "telemon",
+      "name": "Telemon Heavy Dreadnought",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Telemon-Heavy-Dreadnought",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "trajann",
+      "name": "Trajann Valoris",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Trajann-Valoris",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "venatari-kinetic",
+      "name": "Venatari with Kinetic Destroyers",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "EXPLOSIVES",
+        "FLY",
+        "IMPERIUM",
+        "INFANTRY",
+        "JUMP PACK"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Venatari-with-Kinetic-Destroyers",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "venatari-lances",
+      "name": "Venatari with Verutum Lances",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "EXPLOSIVES",
+        "FLY",
+        "IMPERIUM",
+        "INFANTRY",
+        "JUMP PACK"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Venatari-with-Verutum-Lances",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "vertus",
+      "name": "Vertus Praetors",
+      "keywords": [
+        "ADEPTUS CUSTODES",
+        "FLY",
+        "IMPERIUM",
+        "MOUNTED"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Vertus-Praetors",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "rhino",
+      "name": "Anathema Psykana Rhino",
+      "keywords": [
+        "ANATHEMA PSYKANA",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "SMOKE",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Anathema-Psykana-Rhino",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "knight-centura",
+      "name": "Knight-Centura",
+      "keywords": [
+        "ANATHEMA PSYKANA",
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Knight-Centura",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "prosecutor",
+      "name": "Prosecutor Squad",
+      "keywords": [
+        "ANATHEMA PSYKANA",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Prosecutor-Squad",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "vigilator",
+      "name": "Vigilator Squad",
+      "keywords": [
+        "ANATHEMA PSYKANA",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Vigilator-Squad",
+      "status": "VERIFIED_11ED"
+    },
+    {
+      "unitId": "witchseeker",
+      "name": "Witchseeker Squad",
+      "keywords": [
+        "ANATHEMA PSYKANA",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "sourceUrl": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Witchseeker-Squad",
+      "status": "VERIFIED_11ED"
+    }
+  ]
+}

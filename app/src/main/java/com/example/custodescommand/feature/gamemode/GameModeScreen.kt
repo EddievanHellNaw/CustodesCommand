@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.custodescommand.core.domain.model.*
 import com.example.custodescommand.feature.wargear.ConfiguredWeaponsPanel
+import com.example.custodescommand.feature.gamemode.GameModeStratagemsV29
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 
 private val gameTabs = listOf("Units", "Stratagems", "Enhancements", "References")
 
@@ -22,6 +26,7 @@ fun GameModeScreen(
     rosterId: String,
     state: GameModeUiState,
     onOpenDatasheet: (String) -> Unit,
+    onOpenConfiguredUnit: (String) -> Unit,
     onOpenDetachment: (String) -> Unit,
     onOpenSourcePage: (Int) -> Unit,
     onOpenCoreRules: () -> Unit
@@ -39,9 +44,20 @@ fun GameModeScreen(
         return
     }
 
+    var battleHeaderCollapsed by rememberSaveable(rosterId) { mutableStateOf(false) }
+
     var selectedTab by rememberSaveable(rosterId) { mutableIntStateOf(0) }
+    val katahStatuses = rememberGameKatahStates(rosterId)
+
     Column(Modifier.fillMaxSize()) {
-        GameSummary(game)
+        AnimatedVisibility(visible = !battleHeaderCollapsed){
+            GameSummary(game)
+        }
+        GameBattleHeaderV31(
+            rosterId = rosterId,
+            collapsed = battleHeaderCollapsed,
+            onCollapsedChange = { battleHeaderCollapsed = it }
+        )
         ScrollableTabRow(selectedTabIndex = selectedTab, edgePadding = 8.dp) {
             gameTabs.forEachIndexed { index, title ->
                 Tab(selected = selectedTab == index, onClick = { selectedTab = index },
@@ -49,8 +65,19 @@ fun GameModeScreen(
             }
         }
         when (selectedTab) {
-            0 -> UnitsTab(game, Modifier.weight(1f), onOpenDatasheet, onOpenSourcePage)
-            1 -> StratagemsTab(game, Modifier.weight(1f), onOpenSourcePage)
+            0 -> GameModeUnitsV25(
+                game = game,
+                attachments = state.attachments,
+                statuses = katahStatuses,
+                modifier = Modifier.weight(1f),
+                onOpenSourcePage = onOpenSourcePage
+            )
+            1 -> GameModeStratagemsV31(
+                game = game,
+                modifier = Modifier.weight(1f),
+                onOpenSourcePage = onOpenSourcePage,
+                onOpenCoreRules = onOpenCoreRules
+            )
             2 -> EnhancementsTab(game, Modifier.weight(1f), onOpenSourcePage)
             else -> ReferencesTab(game, Modifier.weight(1f), onOpenDetachment,
                 onOpenSourcePage, onOpenCoreRules)
@@ -82,114 +109,6 @@ private fun GameSummary(game: GameModeSnapshot) {
 }
 
 @Composable
-private fun UnitsTab(
-    game: GameModeSnapshot,
-    modifier: Modifier,
-    onOpenDatasheet: (String) -> Unit,
-    onOpenSourcePage: (Int) -> Unit
-) {
-    var expanded by rememberSaveable(game.rosterId) { mutableStateOf<String?>(null) }
-    LazyColumn(modifier, contentPadding = PaddingValues(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (game.units.isEmpty()) item { Text("This roster has no squads yet.") }
-        items(game.units, key = { it.rosterUnit.instanceId }) { unit ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(unit.name, style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary)
-                    Text("${unit.rosterUnit.modelCount} models · " +
-                        "Base: ${unit.basePoints?.let { "$it pts" } ?: "unknown"} · " +
-                        "Wargear: +${unit.wargearPoints} pts",
-                        style = MaterialTheme.typography.bodySmall)
-                    if (unit.enhancements.isNotEmpty()) {
-                        Text("Enhancement: ${unit.enhancements.joinToString { it.name }}",
-                            style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (unit.playStatus == "LEGENDS") {
-                        Text("LEGENDS — confirm event eligibility", color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.labelMedium)
-                    }
-                    if (unit.profileStatus != null && unit.profileStatus != "VERIFIED") {
-                        Text("Some profile text may be incomplete — check the source scan.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall)
-                    }
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        OutlinedButton(onClick = { onOpenDatasheet(unit.rosterUnit.unitId) }) {
-                            Text("Datasheet")
-                        }
-                        OutlinedButton(onClick = {
-                            expanded = if (expanded == unit.rosterUnit.instanceId) null
-                                else unit.rosterUnit.instanceId
-                        }) { Text(if (expanded == unit.rosterUnit.instanceId) "Hide weapons" else "Equipped weapons") }
-                        unit.sourcePage?.let { page ->
-                            TextButton(onClick = { onOpenSourcePage(page) }) { Text("Source p$page") }
-                        }
-                    }
-                    if (expanded == unit.rosterUnit.instanceId) {
-                        HorizontalDivider()
-                        ConfiguredWeaponsPanel(unit.configuredWeapons)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StratagemsTab(
-    game: GameModeSnapshot,
-    modifier: Modifier,
-    onOpenSourcePage: (Int) -> Unit
-) {
-    var chosenPhase by rememberSaveable(game.rosterId) { mutableStateOf(GamePhase.ALL.name) }
-    val phase = GamePhase.valueOf(chosenPhase)
-    val matches = game.stratagems.filter { GamePhaseFilter.matches(it.rule.phase, phase) }
-    Column(modifier.padding(top = 6.dp)) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            GamePhase.entries.forEach { value ->
-                FilterChip(selected = phase == value,
-                    onClick = { chosenPhase = value.name }, label = { Text(value.label) })
-            }
-        }
-        Text("A phase filter is not an eligibility check; read WHEN, TARGET and EFFECT in the source.",
-            Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (game.detachments.isEmpty()) item { Text("No detachments are selected for this roster.") }
-            else if (matches.isEmpty()) item { Text("No indexed stratagems match this phase.") }
-            items(matches, key = { "${it.detachmentId}:${it.rule.id}" }) { entry ->
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(entry.rule.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                            Text("${entry.rule.cpCost} CP", color = MaterialTheme.colorScheme.primary)
-                        }
-                        Text(entry.detachmentName + " · " + entry.rule.phase,
-                            style = MaterialTheme.typography.bodySmall)
-                        entry.rule.whenText?.let { Text("WHEN: $it", style = MaterialTheme.typography.bodySmall) }
-                        entry.rule.targetText?.let { Text("TARGET: $it", style = MaterialTheme.typography.bodySmall) }
-                        entry.rule.effectText?.let { Text("EFFECT: $it", style = MaterialTheme.typography.bodySmall) }
-                        if (entry.rule.textStatus != "VERIFIED") {
-                            Text("Index/partial text — use the original page for the full rule.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        TextButton(onClick = { onOpenSourcePage(entry.rule.sourcePage) }) {
-                            Text("Open stratagem source · p${entry.rule.sourcePage}")
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun EnhancementsTab(
     game: GameModeSnapshot,
     modifier: Modifier,
@@ -204,6 +123,7 @@ private fun EnhancementsTab(
             key = { "${it.assignment.detachmentId}:${it.assignment.enhancementId}" }) { entry ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    EnhancementReminder(entry.assignment, onOpenSourcePage)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(entry.assignment.name, Modifier.weight(1f),
                             style = MaterialTheme.typography.titleMedium)
@@ -234,6 +154,7 @@ private fun ReferencesTab(
 ) {
     LazyColumn(modifier, contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item { CustodesBattleReminders() }
         item {
             OutlinedButton(onClick = onOpenCoreRules, modifier = Modifier.fillMaxWidth()) {
                 Text("Core Rules section")

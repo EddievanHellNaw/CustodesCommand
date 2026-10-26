@@ -16,7 +16,8 @@ data class RosterEditorUiState(
     val configuredWargearCount: Int = 0,
     val loadError: String? = null,
     val actionError: String? = null,
-    val pricingError: String? = null
+    val pricingError: String? = null,
+    val assignedEnhancements: List<AssignedEnhancement> = emptyList(),
 ) {
     val armyTotalPoints: Int? get() = points?.totalPoints?.plus(enhancementPoints)?.plus(wargearPoints)
     val armyRemainingPoints: Int? get() = armyTotalPoints?.let { total -> roster?.pointsLimit?.minus(total) }

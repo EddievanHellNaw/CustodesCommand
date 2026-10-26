@@ -2,12 +2,14 @@ package com.example.custodescommand.feature.gamemode
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.custodescommand.core.data.repository.AttachmentRepository
 import com.example.custodescommand.core.data.repository.DetachmentRepository
 import com.example.custodescommand.core.data.repository.ReferenceRepository
 import com.example.custodescommand.core.data.repository.RosterEnhancementRepository
 import com.example.custodescommand.core.data.repository.RosterRepository
 import com.example.custodescommand.core.data.repository.UnitDetailRepository
 import com.example.custodescommand.core.data.repository.WargearRepository
+import com.example.custodescommand.core.data.repository.WarlordRepository
 import com.example.custodescommand.core.domain.model.*
 import com.example.custodescommand.core.domain.service.PointsCalculator
 import kotlinx.coroutines.CancellationException
@@ -20,6 +22,7 @@ data class GameModeUiState(
     val rosterId: String? = null,
     val loading: Boolean = true,
     val game: GameModeSnapshot? = null,
+    val attachments: List<RosterAttachment> = emptyList(),
     val error: String? = null
 )
 
@@ -28,7 +31,8 @@ private data class GameInputs(
     val selectedIds: Set<String>,
     val assignments: List<AssignedEnhancement>,
     val equipment: List<WargearSelection>,
-    val unitSummaries: List<UnitSummary>
+    val unitSummaries: List<UnitSummary>,
+    val warlord: RosterWarlord? = null
 )
 
 class GameModeViewModel(
@@ -38,6 +42,8 @@ class GameModeViewModel(
     private val detachments: DetachmentRepository,
     private val enhancements: RosterEnhancementRepository,
     private val wargear: WargearRepository,
+    private val warlords: WarlordRepository,
+    private val attachmentsRepo: AttachmentRepository,
     private val initializeData: suspend () -> Unit
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(GameModeUiState())
@@ -53,7 +59,7 @@ class GameModeViewModel(
             try {
                 initializeData()
                 val calculator = PointsCalculator(references.loadPointsCatalog())
-                combine(
+                val existingSources = combine(
                     rosters.observeRoster(rosterId),
                     detachments.observeSelectedIds(rosterId),
                     enhancements.observeAssignments(rosterId),
@@ -61,7 +67,10 @@ class GameModeViewModel(
                     references.observeUnits()
                 ) { roster, selected, assigned, equipped, summaries ->
                     GameInputs(roster, selected, assigned, equipped, summaries)
-                }.collectLatest { input ->
+                }
+                combine(existingSources, warlords.observe(rosterId), attachmentsRepo.observe(rosterId)) {
+                    input, warlord, attached -> Pair(input.copy(warlord = warlord), attached)
+                }.collectLatest {(input, attached) ->
                     val roster = input.roster
                     if (roster == null) {
                         mutableState.value = GameModeUiState(
@@ -87,7 +96,8 @@ class GameModeViewModel(
                         detachmentDetails = detachmentDetails,
                         enhancements = input.assignments,
                         wargear = input.equipment,
-                        detailedUnits = detailedUnits
+                        detailedUnits = detailedUnits,
+                        warlord = input.warlord
                     )
                     mutableState.value = GameModeUiState(
                         rosterId = rosterId, loading = false, game = snapshot

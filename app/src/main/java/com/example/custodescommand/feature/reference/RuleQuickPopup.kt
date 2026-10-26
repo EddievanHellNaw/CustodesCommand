@@ -3,49 +3,71 @@ package com.example.custodescommand.feature.reference
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.custodescommand.core.rules.CoreRule
 import com.example.custodescommand.core.rules.CoreRuleRepository
 
-/** Short, quickly dismissible reference; source opens the full official PDF. */
+/** Same one-tap rules dialog used by Core Rules, Datasheets and Game Mode. */
 @Composable
 fun RuleQuickPopup(
     rule: CoreRule?,
     unknownLabel: String? = null,
     officialUrl: String,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    displayLabel: String? = null
 ) {
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(rule?.title ?: unknownLabel ?: "Ability not indexed",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.primary)
-                rule?.let {
-                    Text("11th edition · §${it.number}",
+                Text(
+                    displayLabel ?: rule?.title ?: unknownLabel ?: "Ability not indexed",
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleLarge
+                )
+                if (rule != null) {
+                    Text(
+                        "11th edition · §${rule.number} · ${rule.category}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(rule?.summary ?: "This ability is not in the local Core Rules quick-reference. For faction-specific effects, consult that unit’s codex.",
-                    style = MaterialTheme.typography.bodyLarge)
-                if (!rule?.context.isNullOrBlank()) {
-                    HorizontalDivider()
-                    Text(rule!!.context, style = MaterialTheme.typography.bodyMedium)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 430.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (rule == null) {
+                    Text(
+                        "This label is not currently indexed in the universal Core Rules. " +
+                            "It may be a faction-specific ability; consult its datasheet.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                } else {
+                    RuleReminderPart("WHEN", rule.whenToUse)
+                    RuleReminderPart("EFFECT", rule.effect.ifBlank { rule.summary })
+                    RuleReminderPart("IMPORTANT TO REMEMBER", rule.important.ifBlank { rule.context })
+                    if (rule.example.isNotBlank()) RuleReminderPart("EXAMPLE", rule.example)
                 }
-                Text("Quick summary only — use the official source for exact timing and wording.",
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Text(
+                    "Independent tabletop summary — use official rules and updates " +
+                        "for disputed interactions.",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         },
         confirmButton = {
@@ -53,20 +75,29 @@ fun RuleQuickPopup(
         },
         dismissButton = {
             TextButton(onClick = {
-                val url = rule?.sourceUrl?.ifBlank { officialUrl } ?: officialUrl
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                val link = rule?.sourceUrl?.ifBlank { officialUrl } ?: officialUrl
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
             }) {
-                Text("Official rules PDF")
+                Text("Official Core Rules")
             }
         }
     )
 }
 
-/**
- * Drop-in replacement for weapon.abilities.joinToString(...).
- * Parameterized abilities such as "BLAST 2" and "ANTI-VEHICLE 4+" resolve to the base rule.
- * When no rule matches, the tap still opens a source-linked explanation, not a dead button.
- */
+@Composable
+private fun RuleReminderPart(title: String, content: String) {
+    if (content.isBlank()) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            title,
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelMedium
+        )
+        Text(content, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+/** Drop-in replacement for weapon.abilities.joinToString(...). */
 @Composable
 fun WeaponAbilityChips(
     abilities: List<String>,
@@ -92,11 +123,12 @@ fun WeaponAbilityChips(
             }
         }
     }
-    selected?.let { raw ->
-        val found = remember(raw) { repo.forAbility(raw) }
+    selected?.let { label ->
+        val found = remember(label) { repo.forAbility(label) }
         RuleQuickPopup(
             rule = found,
-            unknownLabel = raw,
+            unknownLabel = label,
+            displayLabel = label,
             officialUrl = repo.officialPdfUrl,
             onDismiss = { selected = null }
         )

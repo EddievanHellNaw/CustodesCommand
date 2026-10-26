@@ -106,7 +106,7 @@ fun RosterEnhancementsScreen(
     }
 
     if (showPicker) {
-        AssignEnhancementDialog(
+        SmartEnhancementDialog(
             state = state,
             onDismiss = { showPicker = false },
             onConfirm = { enhancement, instanceId ->
@@ -117,67 +117,3 @@ fun RosterEnhancementsScreen(
     }
 }
 
-@Composable
-private fun AssignEnhancementDialog(
-    state: RosterEnhancementsUiState,
-    onDismiss: () -> Unit,
-    onConfirm: (AvailableEnhancement, String) -> Unit
-) {
-    var enhancementKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var selectedUnit by rememberSaveable { mutableStateOf<String?>(null) }
-    val roster = state.roster ?: return
-    val options = state.options
-    val choice = options.firstOrNull { "${it.detachmentId}:${it.enhancementId}" == enhancementKey }
-    val occupied = state.assignments.map { it.rosterUnitInstanceId }.toSet()
-    val candidates = roster.units.filter { it.instanceId !in occupied }
-    val candidateIds = candidates.map { it.instanceId }.toSet()
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Assign enhancement") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Choose enhancement", style = MaterialTheme.typography.titleSmall)
-                LazyColumn(Modifier.heightIn(max = 175.dp)) {
-                    items(options, key = { "${it.detachmentId}:${it.enhancementId}" }) { option ->
-                        val key = "${option.detachmentId}:${option.enhancementId}"
-                        Row(Modifier.fillMaxWidth().clickable { enhancementKey = key }.padding(vertical = 2.dp)) {
-                            RadioButton(selected = enhancementKey == key, onClick = { enhancementKey = key })
-                            Column(Modifier.padding(start = 5.dp)) {
-                                Text(option.name, style = MaterialTheme.typography.bodyMedium)
-                                Text("${option.points} pts · ${option.detachmentId}",
-                                    style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
-                    }
-                }
-                HorizontalDivider()
-                Text("Assign to roster unit", style = MaterialTheme.typography.titleSmall)
-                LazyColumn(Modifier.heightIn(max = 165.dp)) {
-                    items(candidates, key = { it.instanceId }) { unit ->
-                        Row(Modifier.fillMaxWidth().clickable { selectedUnit = unit.instanceId }.padding(vertical = 2.dp)) {
-                            RadioButton(selected = selectedUnit == unit.instanceId,
-                                onClick = { selectedUnit = unit.instanceId })
-                            Text("${state.unitNames[unit.unitId] ?: unit.unitId} · ${unit.modelCount} models",
-                                modifier = Modifier.padding(top = 12.dp, start = 5.dp),
-                                style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
-                Text("Assignment to a roster unit is a temporary stand-in for per-model enhancements. Check model eligibility before a game.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = choice != null && (selectedUnit?.let { it in candidateIds } == true) && !state.saving,
-                onClick = {
-                    val instance = selectedUnit
-                    if (choice != null && instance != null) onConfirm(choice, instance)
-                }
-            ) { Text("Assign") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
-    )
-}

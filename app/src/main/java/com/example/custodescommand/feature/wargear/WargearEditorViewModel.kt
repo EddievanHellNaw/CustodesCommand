@@ -130,4 +130,11 @@ class WargearEditorViewModel(
             }
         }
     }
+
+    fun chooseCaptainLoadout(optionId: String) {
+        val s = state.value
+        val rosterId = s.rosterId ?: return
+        val instanceId = s.instanceId ?: return
+        mutate { wargear.setCaptainLoadout(rosterId, instanceId, optionId) }
+    }
 }

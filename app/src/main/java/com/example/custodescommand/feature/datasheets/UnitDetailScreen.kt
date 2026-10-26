@@ -77,8 +77,7 @@ private fun DatasheetPage(unit: DetailedUnit, onOpenSourcePage: (Int) -> Unit) {
             if (maxWidth >= 720.dp) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        AbilityPanel(unit)
-                        CodexReferencePanel(unit)
+                        UnifiedAbilityPanel(unit)
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         CompositionPanel(unit)
@@ -89,8 +88,7 @@ private fun DatasheetPage(unit: DetailedUnit, onOpenSourcePage: (Int) -> Unit) {
                 // A Box overlays children. In portrait we need a vertical layout
                 // or the ability, composition and points text will draw on top of itself.
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    AbilityPanel(unit)
-                    CodexReferencePanel(unit)
+                    UnifiedAbilityPanel(unit)
                     CompositionPanel(unit)
                     PricePanel(unit)
                 }

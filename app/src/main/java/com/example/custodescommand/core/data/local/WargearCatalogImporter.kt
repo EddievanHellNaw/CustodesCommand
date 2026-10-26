@@ -17,7 +17,8 @@ class WargearCatalogImporter(
         var changed = false
         for (filename in listOf(
             "rules/wargear_options_l10_v1.json",
-            "rules/wargear_options_l11_v1.json"
+            "rules/wargear_options_l11_v1.json",
+            "rules/wargear_options_l19_v1.json",
         )) {
             val pack = withContext(Dispatchers.IO) {
                 context.assets.open(filename).bufferedReader().use { JSONObject(it.readText()) }

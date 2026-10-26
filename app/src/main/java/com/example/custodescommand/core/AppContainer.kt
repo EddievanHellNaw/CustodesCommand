@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.custodescommand.core.data.local.CodexWeaponImporter
 import com.example.custodescommand.core.data.local.CustodesDatabase
+import com.example.custodescommand.core.data.local.CustodesRules21Importer
 import com.example.custodescommand.core.data.local.FullCatalogImporter
 import com.example.custodescommand.core.data.local.DetachmentCatalogImporter
 import com.example.custodescommand.core.data.local.UnitCodexSectionImporter
@@ -24,8 +25,11 @@ class AppContainer(private val context: Context) {
     val referenceRepository = ReferenceRepository(database.referenceDao())
     val rosterRepository = RosterRepository(database)
     val unitDetailRepository = UnitDetailRepository(database.referenceDao())
+    val warlordRepository = WarlordRepository(database, unitDetailRepository)
     val detachmentRepository = DetachmentRepository(database)
-    val rosterEnhancementRepository = RosterEnhancementRepository(database)
+
+    val attachmentRepository = AttachmentRepository(database)
+    val rosterEnhancementRepository = RosterEnhancementRepository(database, unitDetailRepository)
     val wargearRepository = WargearRepository(database)
     val unitPhotoStore = UnitPhotoStore(context.applicationContext)
     val coreRulesRepository = CoreRuleRepository.from(context.applicationContext)
@@ -41,6 +45,7 @@ class AppContainer(private val context: Context) {
                 WeaponReferenceImporter(context, database).importIfNeeded()
                 CodexWeaponImporter(context, database).importIfNeeded()
                 UnitCodexSectionImporter(context, database).importIfNeeded()
+                CustodesRules21Importer(context.applicationContext, database).importIfNeeded()
                 initialized = true
             }
         }

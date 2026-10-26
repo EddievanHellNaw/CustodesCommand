@@ -71,6 +71,15 @@ interface WargearDao {
     WHERE rosterUnitInstanceId = :instanceId AND optionId = :optionId
 """)
     suspend fun clearOptionSelections(instanceId: String, optionId: String): Int
+    @Query("""
+    DELETE FROM roster_wargear_selections
+    WHERE rosterUnitInstanceId = :instanceId AND unitId = :unitId
+      AND optionId IN (
+          SELECT optionId FROM wargear_definitions
+          WHERE unitId = :unitId AND exclusivityGroup = :groupName
+      )
+""")
+    suspend fun clearExclusiveGroup(instanceId: String, unitId: String, groupName: String): Int
 
 
 }

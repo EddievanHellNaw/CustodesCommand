@@ -1,15 +1,16 @@
 {
-  "packId": "wh40k11-core-quick-reference-2026-10-20-v1",
+  "packId": "wh40k11-core-table-reference-2026-10-23-v2",
   "edition": 11,
   "language": "en",
-  "asOf": "2026-10-20",
-  "type": "INDEPENDENT_SUMMARIES",
-  "disclaimer": "Independently written quick summaries, not the full official rule text. Consult the free Games Workshop Core Rules PDF for precise adjudication and updates.",
+  "asOf": "2026-10-23",
+  "type": "STRUCTURED_TABLE_SIDE_PARAPHRASES",
+  "disclaimer": "Independent short interpretations of 11th-edition core rules, not reproduced official text or a substitute for errata. Use the official PDF for disputed rules.",
   "officialPdfUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
   "verifiedAgainst": [
-    "Games Workshop free 11th-edition Core Rules PDF (June 2026)",
-    "40k.app Core Abilities index (reviewed 2026-10-20)",
-    "Tactical40k numbered 11e rule index (reviewed 2026-10-20)"
+    "Games Workshop 11th-edition Core Rules, June 2026 (official free PDF)",
+    "Warhammer Community: core rules download, June 1 2026",
+    "11th-edition online rules transcription, checked October 23 2026",
+    "Warhammer Community downloads and 2026 update index checked October 23 2026"
   ],
   "rules": [
     {
@@ -22,7 +23,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When preparing or referring to your army.",
+      "effect": "An army is made up of units; the controlling player makes choices and rolls for their own models.",
+      "important": "Each unit can have its own keywords, abilities and equipment.",
+      "example": ""
     },
     {
       "id": "core-01-02",
@@ -34,7 +39,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Any time a rule refers to a model or its unit.",
+      "effect": "A model is one miniature; models form units that move, shoot and fight as units.",
+      "important": "Check whether an effect applies to one model, all models or the entire unit.",
+      "example": ""
     },
     {
       "id": "core-01-04",
@@ -46,7 +55,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Whenever movement, ranges, deployment or aura distances are checked.",
+      "effect": "Measure in inches between the closest relevant points, normally from bases.",
+      "important": "Check horizontal-only or vertical measurements for abilities that specify them.",
+      "example": ""
     },
     {
       "id": "core-01-05",
@@ -58,7 +71,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Whenever a rule asks for D6, D3 or several dice.",
+      "effect": "A D6 is a six-sided die; a D3 is half a D6 rounded up.",
+      "important": "Distinguish modified results from unmodified dice rolls.",
+      "example": ""
     },
     {
       "id": "core-01-06",
@@ -70,7 +87,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When an ability requests a Leadership roll.",
+      "effect": "Roll 2D6. If the result meets or exceeds at least one model’s Leadership characteristic in the unit, the roll succeeds.",
+      "important": "Check whether a modifier applies to the Leadership characteristic or the roll.",
+      "example": ""
     },
     {
       "id": "core-01-07",
@@ -85,7 +106,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When required by the Command phase, an ability, or other specified trigger.",
+      "effect": "On a failed Leadership roll, the unit becomes Battle-shocked: it cannot be targeted by Stratagems, cannot successfully perform actions and does not contribute Objective Control.",
+      "important": "Re-test at the prescribed timing. Battle-shock does not automatically prohibit moving or attacking.",
+      "example": ""
     },
     {
       "id": "core-02-02",
@@ -100,7 +125,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When reading a unit or weapon datasheet.",
+      "effect": "Unit characteristics govern movement, resilience, saves, wounds, Leadership and Objective Control; weapon characteristics govern attacks and damage.",
+      "important": "Invulnerable saves are alternatives to normal saves, not added together.",
+      "example": ""
     },
     {
       "id": "core-03-01",
@@ -112,7 +141,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "In the Movement phase or whenever a special move is made.",
+      "effect": "Choose the permitted move type and move the models within their limits.",
+      "important": "Remain coherent; observe Engagement Range, terrain, bases and setup restrictions.",
+      "example": ""
     },
     {
       "id": "core-03-03",
@@ -124,7 +157,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After moving or placing models in a multi-model unit.",
+      "effect": "Each model must be within 2 inches horizontally and 5 inches vertically of at least one other model in the unit, and within 9 inches horizontally and 5 inches vertically of every other model in that unit.",
+      "important": "Check the actual coherency distance and any extra restrictions for a large unit in the official section.",
+      "example": ""
     },
     {
       "id": "core-03-04",
@@ -138,7 +175,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When determining close combat or restrictions for movement and shooting.",
+      "effect": "Engagement Range is the area within 2 inches horizontally and 5 inches vertically of an enemy model.",
+      "important": "Being engaged changes which moves and shooting types are legal; it is not an automatic ban on all shooting.",
+      "example": ""
     },
     {
       "id": "core-04-01",
@@ -152,7 +193,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Before resolving a unit’s attacks.",
+      "effect": "Choose which permitted weapons each attacking model will use.",
+      "important": "Equipment and special rules may restrict simultaneous attacks or permit extra attacks.",
+      "example": ""
     },
     {
       "id": "core-04-02",
@@ -164,7 +209,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When declaring attacks, before rolling dice.",
+      "effect": "Declare legal targets for the selected attacks and verify range and visibility.",
+      "important": "Record which enemy units were selected before resolving attacks; some abilities check the target size at this moment.",
+      "example": ""
     },
     {
       "id": "core-05-01",
@@ -179,7 +228,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "For each attack that does not hit automatically.",
+      "effect": "Roll against WS or BS as appropriate; an unmodified 6 is normally a Critical Hit.",
+      "important": "Hit modifiers and Critical Hits have separate interactions; some weapons can turn a Critical Hit into extra hits or an automatic wound.",
+      "example": ""
     },
     {
       "id": "core-05-02",
@@ -194,7 +247,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After a successful hit unless the attack wounds automatically.",
+      "effect": "Compare Strength and Toughness to find the roll needed to wound.",
+      "important": "Compare Strength and Toughness as required. An unmodified 6 is normally a Critical Wound; choosing Lethal Hits auto-wound skips the Wound roll.",
+      "example": ""
     },
     {
       "id": "core-05-03",
@@ -209,7 +266,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After a wound has been allocated.",
+      "effect": "The defender uses an eligible armour or invulnerable save against the attack, taking AP and other modifiers into account.",
+      "important": "Use one save for an attack; failed saves normally lead to damage.",
+      "example": ""
     },
     {
       "id": "core-05-04",
@@ -221,7 +282,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After the defender fails a required save.",
+      "effect": "Apply the attack’s Damage to the allocated model, then remove destroyed models as required.",
+      "important": "Ordinary excess damage does not carry across to another model unless a rule specifically provides for it.",
+      "example": ""
     },
     {
       "id": "core-06-01",
@@ -236,7 +301,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When shooting, charging or targeting an ability that needs sight.",
+      "effect": "Check model-to-model visibility and the effect of intervening terrain and special visibility rules.",
+      "important": "11th-ed Hidden and Obscuring are different; do not rely on 10th-ed ruin assumptions.",
+      "example": ""
     },
     {
       "id": "core-06-02",
@@ -248,7 +317,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a special ability inflicts mortal wounds.",
+      "effect": "Inflict wounds without normal armour or invulnerable saves; prevention rules such as Feel No Pain may still work.",
+      "important": "Devastating Wounds has an additional one-model limit for each Critical Wound.",
+      "example": ""
     },
     {
       "id": "core-06-03",
@@ -260,7 +333,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After resolving attacks with selected Hazardous weapons.",
+      "effect": "Make the required hazard rolls for that unit; failed results cause the prescribed hazard consequence.",
+      "important": "Count the Hazardous weapons actually selected, not every Hazardous weapon printed on the datasheet.",
+      "example": ""
     },
     {
       "id": "core-07-00",
@@ -274,7 +351,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At the start of a new battle round.",
+      "effect": "The players each take a turn, normally in the same order; a turn contains Command, Movement, Shooting, Charge and Fight phases.",
+      "important": "Check mission-specific start/end timing and scoring windows.",
+      "example": ""
     },
     {
       "id": "core-08-00",
@@ -288,7 +369,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At the beginning of each player turn.",
+      "effect": "Resolve Command triggers, Core CP and required Battle-shock rolls, then applicable end-of-phase events.",
+      "important": "Core CP is gained by both players during each Command phase.",
+      "example": ""
     },
     {
       "id": "core-08-02",
@@ -303,7 +388,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During the Core CP gain step of each Command phase.",
+      "effect": "Both players receive 1 Core CP that functions as normal Command Points.",
+      "important": "This occurs during your opponent’s Command phase as well as your own.",
+      "example": ""
     },
     {
       "id": "core-09-00",
@@ -317,7 +406,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During your Movement phase.",
+      "effect": "Select legal movement choices for your units and resolve eligible arrivals and setup.",
+      "important": "Advance, Fall Back, Normal moves, transports and terrain can have different consequences for shooting, charging and actions.",
+      "example": ""
     },
     {
       "id": "core-09-02",
@@ -333,7 +426,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When selecting eligible units to move.",
+      "effect": "Resolve movement for one unit at a time using a legal movement type; reinforcements follow their applicable timing.",
+      "important": "Keep track of whether a unit Advanced, Fell Back or moved far enough to lose a Heavy benefit.",
+      "example": ""
     },
     {
       "id": "core-10-00",
@@ -347,7 +444,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When selecting your units to shoot.",
+      "effect": "Choose each eligible unit and one permitted shooting type, then choose targets and resolve attacks.",
+      "important": "Normal, Assault, Close-quarters and Indirect shooting each have different eligibility conditions.",
+      "example": ""
     },
     {
       "id": "core-10-05",
@@ -361,7 +462,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "In your Shooting phase after the unit Advanced.",
+      "effect": "An unengaged unit with Assault weapons can shoot using only its Assault weapons.",
+      "important": "Having one Assault weapon does not automatically allow shooting with every other gun in the unit.",
+      "example": ""
     },
     {
       "id": "core-10-06",
@@ -375,7 +480,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "In your Shooting phase while engaged with an enemy.",
+      "effect": "Eligible models can shoot with permitted Close-quarters weapons; Monsters and Vehicles have additional exceptions.",
+      "important": "For non-Monster/Vehicle models the attacks must use Close-quarters weapons against engaged targets.",
+      "example": ""
     },
     {
       "id": "core-10-07",
@@ -387,7 +496,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "In your Shooting phase with an eligible Indirect Fire weapon.",
+      "effect": "Use the indirect shooting type to target according to its special visibility and hit restrictions.",
+      "important": "Check whether another friendly model can see the target; 11th-edition indirect penalties are conditional.",
+      "example": ""
     },
     {
       "id": "core-11-00",
@@ -401,7 +514,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "In your Charge phase.",
+      "effect": "Declare eligible charges, roll the charge distance and make legal charge moves.",
+      "important": "Targets are identified according to the charge movement rules; a charging unit generally gains Fights First until the end of the turn.",
+      "example": ""
     },
     {
       "id": "core-12-00",
@@ -415,7 +532,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During the Fight phase.",
+      "effect": "Resolve pile-ins, fights, and consolidation in their prescribed steps; fight eligibility and Fights First priority determine selection.",
+      "important": "A unit does not necessarily get to fight immediately simply because it charged; consult the fight sequence.",
+      "example": ""
     },
     {
       "id": "core-12-04",
@@ -429,7 +550,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At the Fight step when eligible Fights First units exist.",
+      "effect": "Players alternate choosing eligible Fights First units in the dedicated priority step.",
+      "important": "11th edition uses alternating Fights First and remaining-combats steps. Follow the active-player sequencing.",
+      "example": ""
     },
     {
       "id": "core-13-00",
@@ -441,7 +566,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When moving or shooting around battlefield features.",
+      "effect": "Terrain has categories and rules for horizontal/vertical passage, visibility, Cover, Hidden and Obscuring.",
+      "important": "Agree on terrain footprints and traits before playing; not every feature gives identical benefits.",
+      "example": ""
     },
     {
       "id": "core-13-08",
@@ -455,7 +584,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a ranged attack targets a unit meeting Cover conditions.",
+      "effect": "The targeting attack has its BS characteristic worsened by 1.",
+      "important": "In 11th edition, Cover affects the attacker’s BS rather than giving the defender +1 to its saving throw.",
+      "example": "A 2+ BS attack can become a 3+ BS attack if the target has Cover."
     },
     {
       "id": "core-13-09",
@@ -467,7 +600,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a qualifying infantry-like model is within suitable terrain and has not exposed itself by shooting.",
+      "effect": "Enemy models generally cannot see a Hidden model beyond its detection range (normally 15 inches).",
+      "important": "Hidden depends on terrain category, position and the unit’s recent shooting; check whether it has been revealed.",
+      "example": ""
     },
     {
       "id": "core-13-10",
@@ -479,7 +616,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a terrain area blocks sight between attacking and defending models.",
+      "effect": "The terrain area restricts visibility through the footprint in the specified situations.",
+      "important": "Consult the exact inside/within/through footprint cases; obscuring is not the same as Cover or Hidden.",
+      "example": ""
     },
     {
       "id": "core-14-00",
@@ -493,7 +634,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When checking control or scoring an objective marker.",
+      "effect": "Sum qualifying Objective Control values according to the mission’s control rule.",
+      "important": "Battle-shocked models do not contribute OC; scoring occurs at the mission’s specific timing.",
+      "example": ""
     },
     {
       "id": "core-15-00",
@@ -505,7 +650,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At a Stratagem’s printed WHEN, if you have enough CP and a legal target.",
+      "effect": "Pay CP and resolve the stratagem effect as directed.",
+      "important": "Check phase, target, timing, reuse restrictions and whether the target is Battle-shocked before spending CP.",
+      "example": ""
     },
     {
       "id": "core-16-00",
@@ -517,7 +666,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a mission or ability allows an action.",
+      "effect": "A qualifying unit starts and completes an action under its timing, positioning and eligibility conditions.",
+      "important": "Being Battle-shocked or making certain attacks/moves can prevent or interrupt completion.",
+      "example": ""
     },
     {
       "id": "core-17-00",
@@ -529,7 +682,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When Monster or Vehicle units move, shoot or fight, especially while engaged.",
+      "effect": "These units have special shooting and engagement exceptions compared with normal infantry.",
+      "important": "Close-quarters shooting for a Monster/Vehicle has hit penalties and Blast restrictions in some situations.",
+      "example": ""
     },
     {
       "id": "core-18-00",
@@ -544,7 +701,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When embarking, disembarking or targeting a transport carrying troops.",
+      "effect": "Follow transport capacity, movement timing, disembark types and emergency disembark rules.",
+      "important": "Embarked models are not treated as freely able to use every ability; Firing Deck is a specific exception.",
+      "example": ""
     },
     {
       "id": "core-19-00",
@@ -559,7 +720,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a Leader and/or Support joins a permitted Bodyguard before the battle.",
+      "effect": "The models function as one Attached Unit for most rules while joined.",
+      "important": "Normally only one Leader and one Support can join a Bodyguard; allocations, keywords and separation on destruction have their own rules.",
+      "example": ""
     },
     {
       "id": "core-20-00",
@@ -574,7 +739,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When holding units off-board and later bringing them into play.",
+      "effect": "Reserve units enter during the permitted timing, using an ingress move and placement restrictions.",
+      "important": "Deep Strike changes placement distance when every model in the arriving unit has it.",
+      "example": ""
     },
     {
       "id": "core-21-00",
@@ -588,7 +757,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When models use flight or surge movement rules.",
+      "effect": "Apply special movement procedures, terrain traversal and any relevant movement distance changes.",
+      "important": "Do not treat FLY as unconditional permission to ignore all terrain or Engagement Range limits.",
+      "example": ""
     },
     {
       "id": "core-23-00",
@@ -600,7 +773,11 @@
       "aliases": [],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When an Aircraft is deployed, moves or interacts with enemies.",
+      "effect": "Aircraft follow specialized movement, positioning and engagement rules.",
+      "important": "Check Hover and reserve interactions separately from normal ground vehicles.",
+      "example": ""
     },
     {
       "id": "core-24-03",
@@ -622,7 +799,11 @@
         "wound"
       ],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When making a Wound roll against a unit with the named keyword.",
+      "effect": "With Anti-X Y+, an unmodified wound roll of Y+ counts as a Critical Wound against keyword X.",
+      "important": "This does not itself mean an automatic wound; it can trigger Devastating Wounds if the weapon has that ability.",
+      "example": "Anti-Vehicle 4+ against a Vehicle makes a 4, 5 or 6 on the wound die a Critical Wound."
     },
     {
       "id": "core-24-04",
@@ -636,7 +817,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During your Shooting phase after the unit Advanced.",
+      "effect": "A unit with one or more Assault weapons may use Assault shooting.",
+      "important": "Only weapons with Assault can be fired in that shooting type.",
+      "example": ""
     },
     {
       "id": "core-24-05",
@@ -653,7 +838,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When determining attack dice against a target with multiple models.",
+      "effect": "Add 1 attack per full five target models, or X attacks per five for Blast X.",
+      "important": "Use the target’s model count when targets were selected, not the later count after casualties.",
+      "example": "Blast 2 against 12 target models adds 4 attacks."
     },
     {
       "id": "core-24-06",
@@ -668,7 +857,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When gathering attack dice for a Cleave X weapon against one target.",
+      "effect": "Add X attacks per full five models in the target unit if all that weapon’s attacks have one selected target.",
+      "important": "Splitting the attacks across targets disqualifies the Cleave bonus.",
+      "example": ""
     },
     {
       "id": "core-24-07",
@@ -683,7 +876,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When shooting while engaged or choosing between close-quarters and other ranged weapons.",
+      "effect": "Enables Close-quarters shooting under its eligibility rules.",
+      "important": "When using another shooting type, ordinary models normally choose either their Close-quarters weapon(s) or their other guns, not both.",
+      "example": ""
     },
     {
       "id": "core-24-08",
@@ -698,7 +895,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After a model with Deadly Demise X is destroyed.",
+      "effect": "After embarked passengers make emergency disembark moves, roll a D6. On a 6, nearby units within 6 inches suffer X mortal wounds.",
+      "important": "Roll separately when X is random; friendly units can be affected too.",
+      "example": ""
     },
     {
       "id": "core-24-09",
@@ -712,7 +913,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When the unit makes a qualifying ingress move.",
+      "effect": "If every model has Deep Strike, set up more than 8 inches horizontally from enemy units, including in an enemy deployment zone when permitted.",
+      "important": "This is an 11th-edition 8-inch separation, not the older 9-inch version.",
+      "example": ""
     },
     {
       "id": "core-24-10",
@@ -727,7 +932,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a weapon attack scores a Critical Wound.",
+      "effect": "The attack deals mortal wounds equal to its Damage instead of proceeding through normal saves.",
+      "important": "Mortal wounds from each Critical Wound can harm at most one model; excess is lost.",
+      "example": "Damage 3 against a 2-wound target destroys one model and loses the third mortal wound."
     },
     {
       "id": "core-24-11",
@@ -741,7 +950,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a unit fights with a model carrying an Extra Attacks weapon.",
+      "effect": "Use all its Extra Attacks weapons in addition to one other eligible melee weapon where possible.",
+      "important": "Extra Attacks are not substitutes for your normal melee-weapon choice.",
+      "example": ""
     },
     {
       "id": "core-24-12",
@@ -757,7 +970,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Each time a model would lose a wound.",
+      "effect": "Roll one D6 for each wound that would be lost; on the listed X+ that wound is prevented.",
+      "important": "A Feel No Pain is not a saving throw and can be used against mortal wounds unless a rule says otherwise.",
+      "example": "FNP 5+ means each would-be lost wound is prevented on 5 or 6."
     },
     {
       "id": "core-24-13",
@@ -771,7 +988,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At the Fight step when all models in a unit have Fights First.",
+      "effect": "The unit is eligible for the Fights First priority part of the alternating fight sequence.",
+      "important": "If even one relevant model lacks the ability, the entire unit may not qualify.",
+      "example": ""
     },
     {
       "id": "core-24-14",
@@ -785,7 +1006,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When its Transport makes attacks with eligible embarked passengers.",
+      "effect": "The Transport can select the permitted number of passengers’ ranged weapons to shoot as provided by Firing Deck.",
+      "important": "These count as attacks made using the Transport’s rules, not as all embarked models shooting independently.",
+      "example": ""
     },
     {
       "id": "core-24-15",
@@ -799,7 +1024,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "After a unit finishes attacks with selected Hazardous weapons.",
+      "effect": "Make the required Hazard tests and resolve failures against that unit.",
+      "important": "The number of rolls follows the Hazardous weapons actually selected to attack.",
+      "example": ""
     },
     {
       "id": "core-24-16",
@@ -813,7 +1042,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When the unit shoots a Heavy weapon during your Shooting phase.",
+      "effect": "The attack gains +1 to Hit if the unit is unengaged, was not set up this turn, and no model has moved more than 3 inches this turn.",
+      "important": "Heavy no longer universally requires Remain Stationary. Measure the actual move distance.",
+      "example": ""
     },
     {
       "id": "core-24-17",
@@ -827,7 +1060,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a qualifying unit takes to the skies.",
+      "effect": "Do not apply the normal 2-inch reduction to the move’s maximum distance.",
+      "important": "This is part of 11th-ed Flying rules; it does not simply let Aircraft operate as ground vehicles.",
+      "example": ""
     },
     {
       "id": "core-24-18",
@@ -841,7 +1078,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When the weapon attacks a target that would otherwise benefit from Cover.",
+      "effect": "The target receives no Benefit of Cover against those attacks.",
+      "important": "Includes Cover from Stealth and other abilities, not only from terrain.",
+      "example": ""
     },
     {
       "id": "core-24-19",
@@ -855,7 +1096,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When selecting the Indirect shooting type.",
+      "effect": "Enables attacks against targets under the indirect targeting procedure.",
+      "important": "Normal visibility/hit conditions differ; check friendly line of sight and listed penalties.",
+      "example": ""
     },
     {
       "id": "core-24-20",
@@ -869,7 +1114,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During deployment, if every model in the unit has the ability.",
+      "effect": "Deploy more than 8 inches horizontally from the enemy deployment zone and all enemy units, including farther forward than usual.",
+      "important": "Infiltrators and Scouts interact: do not assume both pre-battle benefits can always be used together.",
+      "example": ""
     },
     {
       "id": "core-24-21",
@@ -883,7 +1132,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When an attack with this weapon is made after its unit charged this turn.",
+      "effect": "Add 1 to its Wound roll.",
+      "important": "The bonus is tied to the attacking unit’s successful charge move, not simply being engaged.",
+      "example": ""
     },
     {
       "id": "core-24-22",
@@ -897,7 +1150,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Before the battle when attaching models to Bodyguard units.",
+      "effect": "A Leader can join a Bodyguard permitted by its datasheet to form an Attached Unit.",
+      "important": "A Bodyguard normally supports at most one Leader plus one Support.",
+      "example": ""
     },
     {
       "id": "core-24-23",
@@ -911,7 +1168,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a weapon attack scores a Critical Hit.",
+      "effect": "You may choose to make that attack wound automatically instead of rolling to wound.",
+      "important": "If you choose the automatic wound, you cannot get a Critical Wound from that attack, so it cannot trigger Devastating Wounds.",
+      "example": ""
     },
     {
       "id": "core-24-24",
@@ -925,7 +1186,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When enemies try to see or indirectly target an unattached Lone Operative.",
+      "effect": "Unless attached, the model is not visible to enemies beyond the stated distance, normally 12 inches; indirect attacks follow the same limit.",
+      "important": "It does not protect the model in the same way while part of an Attached Unit.",
+      "example": ""
     },
     {
       "id": "core-24-25",
@@ -941,7 +1206,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When selecting a target within half the weapon’s range.",
+      "effect": "Melta X adds X to the weapon’s Damage for the relevant attacks.",
+      "important": "Check the target’s distance at Select Targets, not later after model removal.",
+      "example": ""
     },
     {
       "id": "core-24-26",
@@ -956,7 +1225,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When selecting a One Shot weapon to attack.",
+      "effect": "That individual weapon can be selected to make attacks only once per battle.",
+      "important": "Returning a slain model does not refresh a One Shot weapon already used.",
+      "example": ""
     },
     {
       "id": "core-24-27",
@@ -971,7 +1244,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a legacy datasheet uses the Pistol weapon ability.",
+      "effect": "Treat Pistol and Close-quarters as equivalent in 11th edition.",
+      "important": "Read Close-quarters shooting restrictions rather than using the old 10th-ed Pistol assumptions.",
+      "example": ""
     },
     {
       "id": "core-24-28",
@@ -985,7 +1262,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "At the start of allocating Precision attacks against a target containing visible Characters.",
+      "effect": "You may prioritize a visible Character allocation group for the Precision attacks.",
+      "important": "It changes which group receives attacks; it does not ignore the full allocation procedure.",
+      "example": ""
     },
     {
       "id": "core-24-29",
@@ -999,7 +1280,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When making an attack with a Psychic weapon.",
+      "effect": "You may ignore any or all modifiers to its WS/BS and Hit rolls.",
+      "important": "Other rules may care that these attacks are Psychic; the tag does not independently change all wound or save rules.",
+      "example": ""
     },
     {
       "id": "core-24-30",
@@ -1015,7 +1300,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When determining attacks against a target at half range.",
+      "effect": "Rapid Fire X adds X attacks to the weapon’s Attack characteristic for that target.",
+      "important": "The half-range check happens at target selection.",
+      "example": "Rapid Fire 1 on A1 gives two attack dice at half range."
     },
     {
       "id": "core-24-31",
@@ -1031,7 +1320,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During pre-battle abilities when all models have Scouts X.",
+      "effect": "Take the permitted deployment-zone move or reserve setup option, including eligible Dedicated Transport cases.",
+      "important": "A Scout move must end more than 8 inches horizontally from enemy units.",
+      "example": ""
     },
     {
       "id": "core-24-32",
@@ -1045,7 +1338,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "During Resolve Pre-battle Abilities while eligible.",
+      "effect": "Move up to the distance given by Scouts X.",
+      "important": "End more than 8 inches horizontally from every enemy unit; follow normal movement restrictions.",
+      "example": ""
     },
     {
       "id": "core-24-33",
@@ -1059,7 +1356,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When every model in a unit has Stealth and it is targeted by ranged attacks.",
+      "effect": "The unit gains the Benefit of Cover against those ranged attacks.",
+      "important": "In 11th edition this affects the attacker’s BS, not the defender’s save; it does not stack into a second Cover bonus.",
+      "example": ""
     },
     {
       "id": "core-24-34",
@@ -1073,7 +1374,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "Before the battle when joining a permitted Bodyguard.",
+      "effect": "A Support can join an eligible Bodyguard alongside the allowed Leader.",
+      "important": "It follows the same attached-unit rules and restrictions as specified for Support.",
+      "example": ""
     },
     {
       "id": "core-24-35",
@@ -1087,7 +1392,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When making Normal, Advance or Fall Back moves.",
+      "effect": "Can pass through most models and horizontally through terrain sections no higher than 4 inches; may opt into MOBILE for that move.",
+      "important": "Using MOBILE triggers a Battle-shock roll on a D6 result of 1 after moving.",
+      "example": ""
     },
     {
       "id": "core-24-36",
@@ -1103,7 +1412,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When a weapon attack scores a Critical Hit.",
+      "effect": "Generate X additional hits if the weapon has Sustained Hits X.",
+      "important": "Additional hits are not new Hit rolls and therefore do not themselves create Critical Hits.",
+      "example": ""
     },
     {
       "id": "core-24-37",
@@ -1117,7 +1430,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When firing a Torrent weapon.",
+      "effect": "Its attacks automatically hit their target.",
+      "important": "Torrent cannot be combined with certain abilities such as Indirect Fire or Precision.",
+      "example": ""
     },
     {
       "id": "core-24-38",
@@ -1132,7 +1449,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "When rolling to wound with an attack from this weapon.",
+      "effect": "You may re-roll that Wound roll.",
+      "important": "The re-roll can only be made once per die, even if multiple abilities would let you re-roll it.",
+      "example": ""
     },
     {
       "id": "core-24-39",
@@ -1146,7 +1467,11 @@
       ],
       "tags": [],
       "sourceUrl": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-      "sourceStatus": "QUICK_SUMMARY"
+      "sourceStatus": "VERIFIED_PARAPHRASE",
+      "when": "While a model’s Wounds remaining are at or below its Damaged X threshold.",
+      "effect": "Attacks made by that damaged model suffer -1 to Hit rolls.",
+      "important": "The ability starts at the listed threshold; check the model’s current wounds as damage is applied.",
+      "example": ""
     }
   ]
 }

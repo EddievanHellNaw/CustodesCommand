@@ -6,11 +6,15 @@ data class GameUnit(
     val name: String,
     val basePoints: Int?,
     val wargearPoints: Int,
+    val selectedWargear: List<WargearSelection>,
     val enhancements: List<AssignedEnhancement>,
     val configuredWeapons: ConfiguredWeaponsResult?,
     val sourcePage: Int?,
     val profileStatus: String?,
-    val playStatus: String?
+    val playStatus: String?,
+    val detailedUnit: DetailedUnit? = null,
+    val isWarlord: Boolean = false,
+    val warlordModelIndex: Int? = null
 )
 
 data class GameStratagem(
@@ -44,5 +48,6 @@ data class GameModeSnapshot(
     val enhancements: List<GameEnhancement>,
     val stratagems: List<GameStratagem>,
     val dpUsed: Int?,
-    val warnings: List<String>
+    val warnings: List<String>,
+    val warlord: RosterWarlord? = null
 )

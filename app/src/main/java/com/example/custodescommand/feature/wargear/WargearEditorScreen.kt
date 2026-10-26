@@ -23,7 +23,8 @@ fun WargearEditorScreen(
     onSetVexillaBearer: (Int?) -> Unit,
     onResize: (Int) -> Unit,
     onDismissError: () -> Unit,
-    onOpenSourcePage: (Int) -> Unit
+    onOpenSourcePage: (Int) -> Unit,
+    onChooseCaptainLoadout: (String) -> Unit,
 ) {
     if (state.isLoading) {
         Box(Modifier.fillMaxSize().padding(24.dp)) { CircularProgressIndicator() }
@@ -41,6 +42,8 @@ fun WargearEditorScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+
+
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("SQUAD EQUIPMENT", style = MaterialTheme.typography.labelLarge,
@@ -100,6 +103,23 @@ fun WargearEditorScreen(
                 }
             }
         }
+
+        if (squad.unitId == "shield-captain") {
+            item {
+                ShieldCaptainLoadoutPicker(
+                    options = state.options,
+                    selections = state.selections,
+                    isSaving = state.isSaving,
+                    onChoose = onChooseCaptainLoadout
+                )
+            }
+        }
+
+        val perModel = state.options.filterNot { option ->
+            (option.optionId == "vexilla" && option.maxPerUnit == 1) ||
+                    (squad.unitId == "shield-captain" && option.exclusivityGroup == "captain-primary")
+        }
+
         if (perModel.isEmpty() && vexilla == null) {
             item { Text("No selectable equipment has been transcribed for this unit. " +
                 "Use its original scanned datasheet for other options.") }
