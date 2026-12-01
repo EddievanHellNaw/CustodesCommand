@@ -40,7 +40,6 @@ import com.example.custodescommand.feature.rosters.RostersScreen
 
 import androidx.compose.runtime.LaunchedEffect
 import com.example.custodescommand.feature.rosters.RosterEditorViewModel
-import com.example.custodescommand.feature.rosters.RosterEditorScreen
 
 import com.example.custodescommand.feature.datasheets.UnitDetailViewModel
 import com.example.custodescommand.feature.datasheets.UnitDetailScreen
@@ -324,7 +323,7 @@ fun CustodesApp() {
         }
     }
 
-    val rosterEditorFactory = remember(container) {
+    val rosterEditorFactory = remember(container, warlordVm) {
         viewModelFactory {
             initializer {
                 RosterEditorViewModel(
@@ -336,7 +335,8 @@ fun CustodesApp() {
                         container::initializeData,
                     enhancementRepository = container.rosterEnhancementRepository,
                     wargearRepository = container.wargearRepository,
-                    unitPhotoStore = container.unitPhotoStore
+                    unitPhotoStore = container.unitPhotoStore,
+                    warlordState = warlordVm.state
                 )
             }
         }
@@ -494,9 +494,12 @@ fun CustodesApp() {
                                 }
                                 LaunchedEffect(rosterId) { warlordVm.open(rosterId) }
                                 LaunchedEffect(rosterId) { attachmentsVm.open(rosterId) }
+                                val preflightIssues by rosterEditorViewModel.preflightIssues
+                                    .collectAsStateWithLifecycle()
                                 RosterCommandScreen(
                                     rosterId = rosterId,
                                     state = rosterEditorState,
+                                    preflightIssues = preflightIssues,
                                     photoState = photoState,
                                     photoRevision = photoRevision,
                                     photoFor = photoVm::photoFor,

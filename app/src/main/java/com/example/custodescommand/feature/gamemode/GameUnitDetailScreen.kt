@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.custodescommand.core.domain.model.GameUnit
 import com.example.custodescommand.core.domain.model.RosterAttachment
-import com.example.custodescommand.feature.wargear.ConfiguredWeaponsPanel
 
 /** Contextual datasheet: shows ONLY the weapons equipped on this saved squad. */
 @Composable
@@ -38,16 +37,7 @@ fun GameUnitDetailScreen(
         }
         Text("${unit.rosterUnit.modelCount} models · " +
             (unit.basePoints?.let { "Base $it pts" } ?: "Base points unavailable"))
-        details?.characteristics?.let { c ->
-            Card {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("CHARACTERISTICS", style = MaterialTheme.typography.labelMedium)
-                    Text("M ${c.movementInches}\" · T ${c.toughness} · Sv ${c.armourSave} · W ${c.wounds}")
-                    Text("Ld ${c.leadership} · OC ${c.objectiveControl}" +
-                        (c.invulnerableSave?.let { " · Inv $it" } ?: ""))
-                }
-            }
-        }
+        GameDatasheetCharacteristics(unit)
 
         val instanceId = unit.rosterUnit.instanceId
         val companionEntries = attachments.filter { it.bodyguardInstanceId == instanceId }
@@ -65,7 +55,7 @@ fun GameUnitDetailScreen(
             }
         }
         // This panel is the same loadout resolver used by the Equipment editor.
-        ConfiguredWeaponsPanel(unit.configuredWeapons)
+        GameDatasheetWeapons(unit.configuredWeapons)
         HorizontalDivider()
         Text("SELECTED EQUIPMENT", style = MaterialTheme.typography.titleMedium)
         if (unit.selectedWargear.isEmpty()) Text("Default loadout; no optional equipment selected.")
@@ -82,11 +72,11 @@ fun GameUnitDetailScreen(
         }
         details?.abilities?.takeIf { it.isNotEmpty() }?.let { abilities ->
             HorizontalDivider()
-            Text("UNIT ABILITIES", style = MaterialTheme.typography.titleMedium)
-            abilities.forEach { ability ->
-                Text(ability.name, style = MaterialTheme.typography.titleSmall)
-                Text(ability.text, style = MaterialTheme.typography.bodyMedium)
-            }
+            GameUnitAbilitiesV30(
+                abilities = abilities,
+                sourcePage = unit.sourcePage,
+                onOpenSourcePage = onOpenSourcePage
+            )
         }
         details?.keywords?.takeIf { it.isNotEmpty() }?.let { keywords ->
             HorizontalDivider()

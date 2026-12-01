@@ -20,7 +20,6 @@ import com.example.custodescommand.core.domain.model.MartialKatah
 private val cardGold = Color(0xFFD9B762)
 private val cardDark = Color(0xFF232329)
 
-/** Drop-in replacement for KatahTrackerRowV26; uses the SAME session state/codec. */
 @Composable
 fun KatahTrackerRowV28(
     groupKey: String,

@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.custodescommand.core.domain.model.*
 import com.example.custodescommand.feature.wargear.ConfiguredWeaponsPanel
-import com.example.custodescommand.feature.gamemode.GameModeStratagemsV29
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.input.nestedscroll.nestedScroll

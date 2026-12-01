@@ -33,7 +33,7 @@ class RosterEnhancementPersistenceTest {
         DetachmentCatalogImporter(context, db).importIfNeeded()
         rosters = RosterRepository(db)
         detachments = DetachmentRepository(db)
-        enhancements = RosterEnhancementRepository(db)
+        enhancements = RosterEnhancementRepository(db, UnitDetailRepository(db.referenceDao()))
         references = ReferenceRepository(db.referenceDao())
     }
 
@@ -59,7 +59,8 @@ class RosterEnhancementPersistenceTest {
 
         db.close()
         db = Room.databaseBuilder(context, CustodesDatabase::class.java, fileName).build()
-        assertEquals(1, RosterEnhancementRepository(db).observeAssignments(rosterId).first().size)
+        val reopenedEnhancements = RosterEnhancementRepository(db, UnitDetailRepository(db.referenceDao()))
+        assertEquals(1, reopenedEnhancements.observeAssignments(rosterId).first().size)
     }
 
     @Test fun cannotAssignFromUnselectedDetachment() = runBlocking {

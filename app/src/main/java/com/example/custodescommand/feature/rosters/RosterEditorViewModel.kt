@@ -32,10 +32,31 @@ class RosterEditorViewModel(
     private val enhancementRepository: RosterEnhancementRepository,
     private val wargearRepository: WargearRepository,
     private val initializeData: suspend () -> Unit,
-    private val unitPhotoStore: UnitPhotoStore
+    private val unitPhotoStore: UnitPhotoStore,
+    warlordState: StateFlow<WarlordUiState>
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(RosterEditorUiState())
     val uiState: StateFlow<RosterEditorUiState> = _uiState.asStateFlow()
+    val preflightIssues: StateFlow<List<PreflightIssue>?> = combine(uiState, warlordState) { editor, warlord ->
+        val roster = editor.roster
+        if (roster == null || editor.rosterId != warlord.rosterId || warlord.loading) {
+            null
+        } else {
+            RosterPreflight.check(
+                roster = roster,
+                pointsTotal = editor.armyTotalPoints,
+                warlord = warlord.selected,
+                selectedDpCosts = warlord.selectedDpCosts,
+                detachmentCount = warlord.detachmentCount,
+                warlordEligible = warlord.candidates.firstOrNull {
+                    it.instanceId == warlord.selected?.rosterUnitInstanceId
+                }?.eligible,
+                enhancementCount = editor.assignedEnhancementCount,
+                unitQuotas = warlord.candidates.map { UnitQuotaInfo(it.unitId, it.keywords) }
+            )
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), null)
+
     private var observationJob: Job? = null
 
     fun loadRoster(rosterId: String) {
@@ -119,4 +140,25 @@ class RosterEditorViewModel(
     }
 
     fun dismissError() { _uiState.update { it.copy(actionError = null) } }
+}
+
+data class RosterEditorUiState(
+    val rosterId: String? = null,
+    val isLoading: Boolean = true,
+    val isSaving: Boolean = false,
+    val roster: Roster? = null,
+    val availableUnits: List<UnitSummary> = emptyList(),
+    // Base-unit costs ONLY, used to label each squad.
+    val points: PointSummary? = null,
+    val enhancementPoints: Int = 0,
+    val assignedEnhancementCount: Int = 0,
+    val wargearPoints: Int = 0,
+    val configuredWargearCount: Int = 0,
+    val loadError: String? = null,
+    val actionError: String? = null,
+    val pricingError: String? = null,
+    val assignedEnhancements: List<AssignedEnhancement> = emptyList(),
+) {
+    val armyTotalPoints: Int? get() = points?.totalPoints?.plus(enhancementPoints)?.plus(wargearPoints)
+    val armyRemainingPoints: Int? get() = armyTotalPoints?.let { total -> roster?.pointsLimit?.minus(total) }
 }

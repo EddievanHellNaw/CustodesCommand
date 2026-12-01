@@ -66,7 +66,6 @@ fun rememberBattleHeaderScrollV31(onCollapsedChange: (Boolean) -> Unit): NestedS
     }
 }
 
-/** Use instead of GameBattleHeaderV30. Keep the Game Mode tab row BELOW this. */
 @Composable
 fun GameBattleHeaderV31(
     rosterId: String,

@@ -1,5 +1,7 @@
 package com.example.custodescommand.feature.wargear
 
+import com.example.custodescommand.core.domain.model.WargearSelection
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -165,6 +167,41 @@ fun WargearEditorScreen(
             item {
                 OutlinedButton(onClick = { onOpenSourcePage(page) }, modifier = Modifier.fillMaxWidth()) {
                     Text("View original datasheet — PDF page $page")
+                }
+            }
+        }
+    }
+}
+
+/** Radio-style group: options are complete replacement loadouts, not independent checkboxes. */
+@Composable
+private fun ShieldCaptainLoadoutPicker(
+    options: List<WargearOption>,
+    selections: List<WargearSelection>,
+    isSaving: Boolean,
+    onChoose: (String) -> Unit
+) {
+    val choices = options.filter { it.exclusivityGroup == "captain-primary" }
+    val chosen = selections.firstOrNull { it.optionId in choices.map { c -> c.optionId } }?.optionId
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("SHIELD-CAPTAIN · COMPLETE LOADOUT", style = MaterialTheme.typography.titleMedium)
+        Text("Select one configuration. The Paragon Blade keeps the shield; Axe and Guardian Spear remove it.",
+            style = MaterialTheme.typography.bodySmall)
+        if (chosen == null) Text("Choose a configuration to confirm shield points.",
+            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        choices.forEach { option ->
+            Card(Modifier.fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth().clickable(enabled = !isSaving) { onChoose(option.optionId) }
+                    .padding(12.dp)) {
+                    RadioButton(selected = chosen == option.optionId, onClick = null,
+                        modifier = Modifier.padding(end = 8.dp))
+                    Column {
+                        Text(option.name, style = MaterialTheme.typography.bodyLarge)
+                        Text(if (option.pointsPerSelection == 0) "Included" else "+${option.pointsPerSelection} pts",
+                            style = MaterialTheme.typography.labelSmall)
+                        Text(option.description, style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }

@@ -184,16 +184,8 @@ private fun CompactGameUnit(
         AnimatedVisibility(visible = expanded) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 HorizontalDivider(color = gold.copy(alpha = 0.22f))
-                unit.detailedUnit?.characteristics?.let { stat ->
-                    Text("CHARACTERISTICS", style = MaterialTheme.typography.labelMedium, color = gold)
-                    Text("M ${stat.movementInches}\"  ·  T ${stat.toughness}  ·  Sv ${stat.armourSave}  ·  " +
-                        "W ${stat.wounds}  ·  Ld ${stat.leadership}  ·  OC ${stat.objectiveControl}",
-                        style = MaterialTheme.typography.bodyMedium)
-                    Text("Invulnerable save: ${stat.invulnerableSave ?: "—"}",
-                        style = MaterialTheme.typography.bodySmall)
-                } ?: Text("Characteristics unavailable — verify the datasheet.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall)
+                GameDatasheetCharacteristics(unit)
+                GameDatasheetWeapons(unit.configuredWeapons)
 
                 if (unit.selectedWargear.isNotEmpty()) {
                     Text("SELECTED EQUIPMENT", style = MaterialTheme.typography.labelMedium, color = gold)
@@ -202,7 +194,6 @@ private fun CompactGameUnit(
                             style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                CompactSelectedWeapons(unit.configuredWeapons)
                 unit.detailedUnit?.abilities?.let { abilities ->
                     GameUnitAbilitiesV30(
                         abilities = abilities,
@@ -224,46 +215,6 @@ private fun CompactGameUnit(
         }
     }
 }
-
-/** Show only the saved model loadout, never all alternative codex weapons. */
-@Composable
-private fun CompactSelectedWeapons(result: ConfiguredWeaponsResult?) {
-    val gold = MaterialTheme.colorScheme.primary
-    Text("EQUIPPED WEAPONS", style = MaterialTheme.typography.labelMedium, color = gold)
-    if (result == null || !result.supported) {
-        Text("A verified equipped profile is not available for this unit.",
-            style = MaterialTheme.typography.bodySmall)
-        return
-    }
-    val grouped = result.weapons.groupBy { it.name to it.profile?.name }
-    grouped.forEach { (key, equipped) ->
-        val profile = equipped.first().profile
-        Text("${equipped.sumOf { it.quantity }} × ${key.first}",
-            style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-        if (profile == null) {
-            Text("Weapon stats awaiting verification", style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Range ${profile.range}")
-                Text("A ${profile.attacks}")
-                Text("${if (profile.type.name == "RANGED") "BS" else "WS"} ${profile.skill}")
-                Text("S ${profile.strength}")
-                Text("AP ${profile.armourPenetration}")
-                Text("D ${profile.damage}")
-            }
-            if (profile.abilities.isNotEmpty()) {
-                WeaponAbilityChips(abilities = profile.abilities)
-            }
-        }
-    }
-    result.warnings.distinct().forEach {
-        Text(it, style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
 
 private val confirmedKatahUnits = setOf(
     // Custodes infantry and characters

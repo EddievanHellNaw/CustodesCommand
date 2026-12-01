@@ -48,6 +48,7 @@ private val CustodesRed = Color(0xFFF28C8C)
 fun RosterCommandScreen(
     rosterId: String,
     state: RosterEditorUiState,
+    preflightIssues: List<PreflightIssue>?,
     photoState: UnitPhotosUiState,
     photoRevision: Long,
     photoFor: (String) -> File?,
@@ -132,7 +133,7 @@ fun RosterCommandScreen(
         }
 
         val attachmentLabels = remember(roster.units, state.availableUnits, attachmentState?.attachments) {
-            buildRosterAttachmentLabelsV27(
+            buildRosterAttachmentLabels(
                 roster = roster,
                 unitNames = definitions.mapValues { it.value.name },
                 attachments = attachmentState?.attachments.orEmpty()
@@ -181,20 +182,8 @@ fun RosterCommandScreen(
                         Text("Manage Leaders & Supports")
                     }
                 }
-                item {
-                    val preflight = RosterPreflight.check(
-                        roster = roster,
-                        pointsTotal = state.armyTotalPoints,
-                        warlord = warlordState.selected,
-                        selectedDpCosts = warlordState.selectedDpCosts,
-                        detachmentCount = warlordState.detachmentCount,
-                        warlordEligible = warlordState.candidates.firstOrNull {
-                            it.instanceId == warlordState.selected?.rosterUnitInstanceId
-                        }?.eligible,
-                        enhancementCount = state.assignedEnhancementCount,
-                        unitQuotas = warlordState.candidates.map { UnitQuotaInfo(it.unitId, it.keywords) }
-                    )
-                    CompactArmyCheck(preflight)
+                if (preflightIssues != null) {
+                    item { CompactArmyCheck(preflightIssues) }
                 }
             }
 
@@ -375,4 +364,38 @@ private fun RosterAddUnitDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )
+}
+
+/**
+ * Read-only view labels for attachments already saved by Lesson 18.
+ * Keys are roster-unit instance IDs, NOT datasheet IDs.
+ */
+private fun buildRosterAttachmentLabels(
+    roster: Roster,
+    unitNames: Map<String, String>,
+    attachments: List<RosterAttachment>
+): Map<String, String> {
+    val unitsByInstance = roster.units.associateBy { it.instanceId }
+    fun nameOf(instanceId: String): String {
+        val unitId = unitsByInstance[instanceId]?.unitId ?: return "Unknown squad"
+        return unitNames[unitId] ?: unitId
+    }
+    val result = mutableMapOf<String, String>()
+    attachments.forEach { attachment ->
+        if (attachment.sourceInstanceId in unitsByInstance &&
+            attachment.bodyguardInstanceId in unitsByInstance) {
+            result[attachment.sourceInstanceId] =
+                "Attached to: ${nameOf(attachment.bodyguardInstanceId)}"
+        }
+    }
+    attachments.groupBy { it.bodyguardInstanceId }.forEach { (bodyguardId, members) ->
+        if (bodyguardId in unitsByInstance) {
+            result[bodyguardId] = members.mapNotNull { member ->
+                if (member.sourceInstanceId in unitsByInstance) {
+                    "${member.role.name.lowercase().replaceFirstChar { it.uppercase() }}: ${nameOf(member.sourceInstanceId)}"
+                } else null
+            }.joinToString(" · ")
+        }
+    }
+    return result
 }
